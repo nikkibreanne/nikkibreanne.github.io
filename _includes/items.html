@@ -107,44 +107,44 @@
      prose panel so all 7 columns fit on desktop (mobile still scrolls). */
   #compendium.infoPanel { max-width: 52em; padding-left: 1em; padding-right: 1em; }
   .cmpIntro { text-align: center; margin: 0 0 1em; line-height: 1.5; }
-  .cmpIntro small { display: block; margin-top: 0.4em; color: #556; }
+  .cmpIntro small { display: block; margin-top: 0.4em; color: #a39b8c; }
 
   .cmpControls { display: flex; flex-wrap: wrap; gap: 0.6em; align-items: flex-end; justify-content: center; margin: 0 0 0.8em; }
-  .cmpField { display: flex; flex-direction: column; font-size: 0.72em; font-weight: 700; color: #4a5a2e; text-transform: uppercase; letter-spacing: 0.03em; }
+  .cmpField { display: flex; flex-direction: column; font-size: 0.72em; font-weight: 700; color: #d4af55; text-transform: uppercase; letter-spacing: 0.03em; }
   .cmpField span { margin: 0 0 0.15em 0.2em; }
   .cmpControls select, .cmpSearch {
     font-family: inherit; font-size: 0.95rem; padding: 0.4em 0.6em;
-    border: 2px solid #b6d98a; border-radius: 0.6em; background: #fff; color: #333;
+    border: 2px solid rgba(212,175,85,.32); border-radius: 0.6em; background: #141310; color: #f3eee4;
   }
   .cmpSearch { min-width: 12em; flex: 1 1 12em; max-width: 20em; }
-  .cmpControls select:focus, .cmpSearch:focus { outline: none; border-color: #6fae34; }
+  .cmpControls select:focus, .cmpSearch:focus { outline: none; border-color: rgba(212,175,85,.32); }
 
-  .cmpCount { text-align: center; font-size: 0.82em; color: #556; margin: 0 0 0.5em; }
+  .cmpCount { text-align: center; font-size: 0.82em; color: #a39b8c; margin: 0 0 0.5em; }
 
   .cmpTableWrap { overflow-x: auto; max-width: 100%; border-radius: 0.6em; }
   .cmpTable { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
   .cmpTable thead th {
-    position: sticky; top: 0; background: #6fae34; color: #fff; text-align: left;
+    position: sticky; top: 0; background: #d4af55; color: #1a1406; text-align: left;
     padding: 0.5em 0.5em; font-size: 0.74em; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap;
   }
-  .cmpTable tbody td { padding: 0.45em 0.5em; border-bottom: 1px solid #e6efd6; white-space: nowrap; }
-  .cmpTable tbody tr:nth-child(even) { background: #f6fbee; }
-  .cmpTable tbody tr:hover { background: #eef7dd; }
+  .cmpTable tbody td { padding: 0.45em 0.5em; border-bottom: 1px solid rgba(212,175,85,.32); white-space: nowrap; }
+  .cmpTable tbody tr:nth-child(even) { background: #141310; }
+  .cmpTable tbody tr:hover { background: #141310; }
   .cmpName { font-weight: 700; white-space: normal; }
   .cmpStatCol, .cmpStat { text-align: right; font-variant-numeric: tabular-nums; }
   .cmpStat { font-weight: 700; }
-  .cmpEmpty { text-align: center; color: #778; padding: 1.4em; font-style: italic; }
+  .cmpEmpty { text-align: center; color: #a39b8c; padding: 1.4em; font-style: italic; }
 
   /* Pin button */
   .cmpPinCol { width: 1.8em; }
-  .cmpPin { background: none; border: none; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0.1em; color: #c9c9a0; transition: transform 0.1s; }
+  .cmpPin { background: none; border: none; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0.1em; color: #f4dc96; transition: transform 0.1s; }
   .cmpPin:hover { transform: scale(1.25); }
   .cmpPin.isPinned { color: #e6a817; }
 
   /* Rarity + role coloring */
   .cmpRarity { font-weight: 700; text-transform: capitalize; }
-  .rar-common { color: #6d6d6d; }
-  .rar-uncommon { color: #3a9d23; }
+  .rar-common { color: #a39b8c; }
+  .rar-uncommon { color: #d4af55; }
   .rar-rare { color: #2e6fd6; }
   .rar-epic { color: #9b3fd4; }
   .rar-legendary { color: #d67c1a; }
@@ -152,18 +152,18 @@
   .cmpClasses { font-size: 0.86em; opacity: 0.85; }
   .cmpSet { font-size: 0.9em; font-weight: 700; white-space: nowrap; }
   .role-tank { background: #2e6fd6; }
-  .role-healer { background: #3a9d23; }
+  .role-healer { background: #d4af55; }
   .role-dps { background: #d64545; }
 
   /* Compare tray */
-  .cmpTray { border: 2px dashed #b6d98a; border-radius: 0.8em; padding: 0.6em 0.8em; margin: 0 0 1em; background: #fbfef4; }
-  .cmpTrayHead { display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: #4a5a2e; margin-bottom: 0.5em; }
+  .cmpTray { border: 2px dashed rgba(212,175,85,.32); border-radius: 0.8em; padding: 0.6em 0.8em; margin: 0 0 1em; background: #141310; }
+  .cmpTrayHead { display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: #d4af55; margin-bottom: 0.5em; }
   .cmpClearBtn { font-size: 0.8em; padding: 0.2em 0.8em; margin: 0; }
   .cmpTrayCards { display: flex; flex-wrap: wrap; gap: 0.6em; }
-  .cmpCard { flex: 1 1 8.5em; min-width: 8.5em; max-width: 12em; border: 2px solid #d7e8bd; border-radius: 0.6em; background: #fff; padding: 0.55em 0.65em; position: relative; }
+  .cmpCard { flex: 1 1 8.5em; min-width: 8.5em; max-width: 12em; border: 2px solid rgba(212,175,85,.32); border-radius: 0.6em; background: #141310; padding: 0.55em 0.65em; position: relative; }
   .cmpCardName { font-weight: 700; font-size: 0.95em; line-height: 1.2; margin: 0 1.1em 0.35em 0; }
-  .cmpCardRow { display: flex; justify-content: space-between; font-size: 0.82em; color: #556; padding: 0.1em 0; }
-  .cmpCardRow b { color: #333; }
+  .cmpCardRow { display: flex; justify-content: space-between; font-size: 0.82em; color: #a39b8c; padding: 0.1em 0; }
+  .cmpCardRow b { color: #f3eee4; }
   .cmpCardStat { margin-top: 0.3em; font-weight: 700; font-size: 1.05em; text-align: right; }
   .cmpUnpin { position: absolute; top: 0.2em; right: 0.35em; background: none; border: none; cursor: pointer; font-size: 1em; color: #b3b3a0; line-height: 1; }
   .cmpUnpin:hover { color: #d64545; }

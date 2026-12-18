@@ -5,60 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{{ page.title | default: site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}"/>
+  <meta name="theme-color" content="#0a0a0a"/>
   {% if page.noindex %}<meta name="robots" content="noindex"/>{% endif %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}"/>
   <link rel="icon" type="image/png" href="{{ '/assets/img/Okr.png' | relative_url }}"/>
   <link rel="apple-touch-icon" href="{{ '/assets/img/Okr.png' | relative_url }}"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}"/>
 </head>
-<body>
-  <header class="okraHeader">
-    <div class="wiggleOkra"><img class="okraSpin" src="{{ '/assets/img/Okr-white.png' | relative_url }}" alt="okra"/></div>
-    <a class="okraHomeLink" href="{{ '/' | relative_url }}" aria-label="OKRAFANS home">
-      <div class="okraHeaderTitle">
-        <p class="presents">Nikki BreAnne presents</p>
-        <h1 class="blinking siteTitle">OKRAFANS</h1>
+<body{% if page.home %} class="home"{% endif %}>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="top" aria-label="Site">
+    <div class="wrap">
+      <a class="brand track" href="{{ '/' | relative_url }}" aria-label="OKRAFANS home">
+        <img class="goldOkra" src="{{ '/assets/img/Okr.png' | relative_url }}" alt=""/>Okrafans
+      </a>
+      <div class="navLinks track">
+        <a href="{{ '/#memes' | relative_url }}">Memes</a>
+        <a href="{{ '/#club' | relative_url }}">Fan Club</a>
+        <a href="{{ '/#about' | relative_url }}">Nikki</a>
+        <a href="{{ '/#links' | relative_url }}">Links</a>
       </div>
-    </a>
-    <div class="wiggleOkra"><img class="okraSpin" src="{{ '/assets/img/Okr-white.png' | relative_url }}" alt="okra"/></div>
-  </header>
+      <a class="btn gold twitchBtn" href="https://www.twitch.tv/nikkibreanne" target="_blank" rel="noopener noreferrer"><span class="liveDot" aria-hidden="true"></span><span class="liveWord">Live · </span>Watch on Twitch</a>
+    </div>
+  </nav>
 
   {% if page.game %}
   <div class="gameTopNav">{% include game-nav.html current=page.game %}</div>
   {% endif %}
 
-  <main>
+  <main id="main">
     {% if page.retired %}
     <aside class="retiredBanner" role="note">
-      <strong>💤 Resting for now.</strong>
-      {{ page.retired }} is switched off in chat at the moment, so this page won&rsquo;t change.
+      <strong class="track">Resting for now</strong>
+      <span>{{ page.retired }} is switched off in chat at the moment, so this page won&rsquo;t change.</span>
       <a href="{{ '/' | relative_url }}">Back to OKRAFANS →</a>
     </aside>
     {% endif %}
     {{ content }}
   </main>
 
-  <footer class="okraFooter">
-    <div class="footerInner">
-      <nav class="socials" aria-label="Nikki's socials">
-        <a href="https://www.twitch.tv/nikkibreanne" target="_blank" rel="noopener noreferrer">🟣 Twitch</a>
-        <a href="https://www.youtube.com/c/nikkibreanne" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
-        <a href="https://www.instagram.com/nikkibreanne/?hl=en" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
-        <a href="https://twitter.com/nikkibreanne" target="_blank" rel="noopener noreferrer">🐦 Twitter / X</a>
-        <a href="https://www.discord.gg/nikkibreanne" target="_blank" rel="noopener noreferrer">💬 Discord</a>
-        <a href="https://www.imdb.com/name/nm3363412/" target="_blank" rel="noopener noreferrer">🎬 IMDb</a>
+  <footer class="siteFooter">
+    <div class="wrap">
+      <div>
+        <a class="brand track" href="{{ '/' | relative_url }}"><img class="goldOkra" src="{{ '/assets/img/Okr.png' | relative_url }}" alt=""/>Okrafans</a>
+        <p class="tease">Yes, it&rsquo;s subscriber-exclusive. No, you&rsquo;re not ready for how much cornmeal is involved.</p>
+      </div>
+      <nav class="footNav track" aria-label="Pages">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/info/' | relative_url }}">Fun Facts</a>
+        <a href="{{ '/jif/' | relative_url }}">JIF Captioner</a>
+        <a href="{{ '/commands/' | relative_url }}">kennyBot</a>
       </nav>
-      <p class="footerSong"><a href="https://www.youtube.com/watch?v=1vrEljMfXYo" target="_blank" rel="noopener noreferrer">🎵 Nikki&rsquo;s Favorite Song</a></p>
-      <nav class="footerNav" aria-label="Site pages">
-        <a href="{{ '/' | relative_url }}">🏠 Home</a>
-        <a href="{{ '/info/' | relative_url }}">🌟 Nikki Fun Facts</a>
-        <a href="{{ '/jif/' | relative_url }}">🎞️ JIF Captioner</a>
-        <a href="{{ '/commands/' | relative_url }}">🤖 Commands</a>
+      <nav class="footSoc track" aria-label="Nikki's socials">
+        {% for g in site.data.links.groups %}{% for l in g.links %}{% if l.social %}<a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>{% endif %}{% endfor %}{% endfor %}
       </nav>
+      <p class="fine track">© Okrafans · a fan club for Nikki BreAnne</p>
     </div>
   </footer>
+
+  <script>
+    // Live status, read from the bot's public `config/live` flag (RTDB rules make
+    // it world-readable). Adds `.isLive` to <html>; CSS does the rest. Any failure
+    // just leaves the page in its offline state — this is decoration, not data.
+    (function () {
+      var url = 'https://okrafans-default-rtdb.asia-southeast1.firebasedatabase.app/config/live.json';
+      if (!window.fetch) return;
+      fetch(url, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : false; })
+        .then(function (live) { if (live === true) document.documentElement.classList.add('isLive'); })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>

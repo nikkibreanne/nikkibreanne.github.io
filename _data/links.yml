@@ -1,0 +1,38 @@
+# Nikki's links — rendered in the home page's "The Links" section and (socials:
+# true) the footer. Sourced from her own Twitch panels and Nightbot commands;
+# add only links she publishes herself.
+#
+#   reel:     the one acting-reel link (also used by the "As seen in" strip)
+#   groups:   the four columns; `note` is the small grey hint after the name
+
+reel:
+  url: https://www.imdb.com/video/vi3163403545/
+  title: Nikki on screen
+  blurb: Network TV, national commercials, the BBC — the highlight reel.
+
+groups:
+  - name: Watch
+    links:
+      - { label: Twitch, note: live streams, url: "https://www.twitch.tv/nikkibreanne", social: true }
+      - { label: YouTube, url: "https://www.youtube.com/c/nikkibreanne", social: true }
+      - { label: IMDb, note: credits, url: "https://www.imdb.com/name/nm3363412/", social: true }
+      - { label: Harley Quinn, note: cosplay, url: "https://www.youtube.com/watch?v=7ZgdEnS4tdo" }
+  - name: Follow
+    links:
+      - { label: Instagram, url: "https://www.instagram.com/nikkibreanne/", social: true }
+      - { label: X, url: "https://x.com/nikkibreanne", social: true }
+      - { label: Discord, note: the community, url: "https://discord.gg/nikkibreanne", social: true }
+      - { label: Facebook, url: "https://www.facebook.com/nikkibreannewells" }
+      - { label: Ghosty, note: the cutest pupper, url: "https://www.instagram.com/p/BgsFJZ0nwZx/" }
+  - name: Listen
+    links:
+      - { label: Stream playlist, url: "https://open.spotify.com/playlist/5P1Hei6R8XYMUefahLAwgh" }
+      - { label: Emo & screamo, url: "https://open.spotify.com/playlist/5j5ZFRGEQqz0pNkpbKkTMi" }
+      - { label: Spotify profile, url: "https://open.spotify.com/user/129883035" }
+      - { label: AniList, note: what she's watching, url: "https://anilist.co/user/nikkibreanne/" }
+  - name: Support
+    links:
+      - { label: Tip & song request, url: "https://streamlabs.com/nikkibreanne/tip" }
+      - { label: Tangia, note: TTS & media, url: "https://tangia.co/nikkibreanne" }
+      - { label: Amazon wishlist, url: "https://www.amazon.com/registry/wishlist/4DEIVXNCVF9S" }
+      - { label: JalapeñoFans, note: the spicy sister site, url: "https://jalapenofans.com" }
