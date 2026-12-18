@@ -62,6 +62,20 @@ The OKRAMARKET poll stores votes in a Firebase Realtime Database. To run a
 database security rules allow any `polls/<id>` path, so new polls start at 0/0
 automatically.
 
+## Reverting the redesign
+
+The site before the black-and-gold redesign is tagged **`pre-noir`**.
+
+- **Undo the whole redesign:** revert its merge commit on `master` through a PR
+  (GitHub's "Revert" button on the merged PR does this). The retired-pages change
+  merged in the same PR, so it comes back out too.
+- **Bring back one piece:** check that file out from the tag on a branch, e.g.
+  `git checkout pre-noir -- assets/css/style.css`, then open a PR.
+- **Just look at the old site:** `git checkout pre-noir && bundle exec jekyll serve`.
+
+The old GIF memes are in the tag's history, so nothing was lost by converting
+them to video.
+
 ## Local preview
 
 ```sh
