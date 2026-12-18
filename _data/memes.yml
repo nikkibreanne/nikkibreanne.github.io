@@ -11,6 +11,16 @@
 #      caption: short campy caption
 #      stream: which stream / vibe it's from
 #      date: 2026-06-14                     # YYYY-MM-DD, controls order
+#
+#  A GIF? Don't commit the GIF — convert it to a looping muted MP4 (about 95%
+#  smaller) plus a poster frame, and give both:
+#
+#    ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p -an -c:v libx264 -crf 26 \
+#      -preset slow -vf "scale='min(600,iw)':-2,scale=trunc(iw/2)*2:trunc(ih/2)*2" out.mp4
+#    ffmpeg -ss 0.3 -i out.mp4 -frames:v 1 -q:v 4 out.jpg
+#
+#    - video: assets/memes/your-clip.mp4    # plays on the wall (only while on screen)
+#      image: assets/memes/your-clip.jpg    # poster frame, shown before it plays
 # ===========================================================
 
 - image: assets/memes/ghost-vs-alliance.jpg
@@ -39,12 +49,14 @@
   stream: the vault
   date: 2020-06-05
 
-- image: assets/memes/okragone.gif
+- video: assets/memes/okragone.mp4
+  image: assets/memes/okragone.jpg
   caption: okra gone 😩
   stream: the vault
   date: 2020-06-05
 
-- image: assets/memes/ghost.gif
+- video: assets/memes/ghost.mp4
+  image: assets/memes/ghost.jpg
   caption: spooky season forever 👻
   stream: the vault
   date: 2020-06-04
@@ -74,27 +86,32 @@
   stream: the vault
   date: 2020-06-04
 
-- image: assets/memes/nikkiInWonderland.gif
+- video: assets/memes/nikkiInWonderland.mp4
+  image: assets/memes/nikkiInWonderland.jpg
   caption: nikki in wonderland 🍄
   stream: the vault
   date: 2019-10-22
 
-- image: assets/memes/bestStreamer.gif
+- video: assets/memes/bestStreamer.mp4
+  image: assets/memes/bestStreamer.jpg
   caption: best streamer 🏆
   stream: the vault
   date: 2019-10-16
 
-- image: assets/memes/nikkibAhh.gif
+- video: assets/memes/nikkibAhh.mp4
+  image: assets/memes/nikkibAhh.jpg
   caption: AHHHH
   stream: the vault
   date: 2019-08-01
 
-- image: assets/memes/passingThru.gif
+- video: assets/memes/passingThru.mp4
+  image: assets/memes/passingThru.jpg
   caption: just passing thru 👋
   stream: the vault
   date: 2019-07-13
 
-- image: assets/memes/nikkibBlush.gif
+- video: assets/memes/nikkibBlush.mp4
+  image: assets/memes/nikkibBlush.jpg
   caption: blush 🥹
   stream: the vault
   date: 2019-06-28
@@ -103,3 +120,69 @@
   caption: it's pronounced GIF, not JIF
   stream: the vault
   date: 2019-05-19
+
+- video: assets/memes/nikkibSlide.mp4
+  image: assets/memes/nikkibSlide.jpg
+  caption: "the slide"
+  stream: the vault
+  date: 2026-07-29
+
+- video: assets/memes/forTheHorde_v3_short.mp4
+  image: assets/memes/forTheHorde_v3_short.jpg
+  caption: "FOR THE HORDE! ⚔️"
+  stream: the vault
+  date: 2019-09-27
+
+- video: assets/memes/zeldaCountdown2019.mp4
+  image: assets/memes/zeldaCountdown2019.jpg
+  caption: "3… 2… 1… zelda countdown"
+  stream: the vault
+  date: 2019-09-19
+
+- video: assets/memes/Dab_classic.mp4
+  image: assets/memes/Dab_classic.jpg
+  caption: "how I feel 12 hours later"
+  stream: the vault
+  date: 2019-09-10
+
+- video: assets/memes/pfftAlliance.mp4
+  image: assets/memes/pfftAlliance.jpg
+  caption: "alliance? pfft."
+  stream: the vault
+  date: 2019-08-22
+
+- video: assets/memes/Paw.mp4
+  image: assets/memes/Paw.jpg
+  caption: "rawr"
+  stream: the vault
+  date: 2019-08-11
+
+- video: assets/memes/LowDPS.mp4
+  image: assets/memes/LowDPS.jpg
+  caption: "why is your DPS so low???"
+  stream: the vault
+  date: 2019-08-09
+
+- video: assets/memes/hordeExasperated.mp4
+  image: assets/memes/hordeExasperated.jpg
+  caption: "mrw someone says the alliance is better"
+  stream: the vault
+  date: 2019-08-07
+
+- video: assets/memes/Power.mp4
+  image: assets/memes/Power.jpg
+  caption: "flex 💪"
+  stream: the vault
+  date: 2019-08-01
+
+- video: assets/memes/nikkibHELLO.mp4
+  image: assets/memes/nikkibHELLO.jpg
+  caption: "HELLOOO 👋"
+  stream: the vault
+  date: 2019-07-02
+
+- video: assets/memes/Gasp.mp4
+  image: assets/memes/Gasp.jpg
+  caption: "gasp"
+  stream: the vault
+  date: 2019-06-28

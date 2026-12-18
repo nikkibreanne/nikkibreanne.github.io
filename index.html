@@ -1,44 +1,100 @@
 ---
 layout: default
 title: OKRAFANS — Nikki BreAnne
+home: true
 ---
 
-<section class="infoTeaserSection">
-  <a class="infoTeaserCard" href="{{ '/info/' | relative_url }}">
-    <span class="infoTeaserTitle">🌟 NIKKI FUN FACTS</span>
-    <span class="infoTeaserSub">Peer-review-optional facts about Nikki &mdash; and submit your own. →</span>
-  </a>
-  <a class="infoTeaserCard" href="{{ '/okramarket/' | relative_url }}">
-    <span class="infoTeaserTitle">📈 OKRAMARKET</span>
-    <span class="infoTeaserSub">Bet credits on live prediction markets. →</span>
-  </a>
-  <a class="infoTeaserCard" href="{{ '/raid/' | relative_url }}">
-    <span class="infoTeaserTitle">🗡️ OKRA RAID GAME</span>
-    <span class="infoTeaserSub">Muster the patch, field the team, watch the boss fall &mdash; all from chat. →</span>
-  </a>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="status track"><span class="dot"></span><span class="statusOff">Offline · catch the next stream on Twitch</span><span class="statusOn">Live on Twitch right now</span></span>
+      <h1><span class="foil">NIKKI</span><br/>BREANNE</h1>
+      <p class="tag">Actress, comedian, Horde warlock &mdash; and the okra&rsquo;s favourite.</p>
+      <div class="rule"></div>
+      <div class="heroBtns">
+        <a class="btn gold" href="https://www.twitch.tv/nikkibreanne" target="_blank" rel="noopener noreferrer">Watch on Twitch</a>
+        <a class="btn line" href="#memes">The meme wall</a>
+      </div>
+    </div>
+    <figure class="portrait"><img src="{{ '/assets/img/nikki-portrait.png' | relative_url }}" alt="Nikki BreAnne" width="470" height="480"/></figure>
+  </div>
+</header>
+
+<div class="seen">
+  <div class="wrap">
+    <small class="track">As seen in</small>
+    <b>How I Met Your Mother</b><b>Anger Management</b><b>Workaholics</b><b>Pramface</b>
+    <a class="reelLink track" href="{{ site.data.links.reel.url }}" target="_blank" rel="noopener noreferrer">▶ Watch the reel</a>
+  </div>
+</div>
+
+<section id="memes" class="sec">
+  <div class="wrap">
+    <div class="eyebrow track">The archive</div>
+    <h2>THE MEME WALL</h2>
+    {% assign memes = site.data.memes | sort: "date" | reverse %}
+    <div class="memeWall">
+      {% for meme in memes %}
+      <figure class="memeCard" tabindex="0" role="button"
+              data-caption="{{ meme.caption | escape }}" data-stream="{{ meme.stream | escape }}"
+              {% if meme.video %}data-video="{{ meme.video | relative_url }}"{% endif %}
+              data-full="{% if meme.full %}{{ meme.full | relative_url }}{% else %}{{ meme.image | relative_url }}{% endif %}"
+              aria-label="Expand: {{ meme.caption | escape }}">
+        {% if meme.video %}
+        <video src="{{ meme.video | relative_url }}" poster="{{ meme.image | relative_url }}" muted loop playsinline preload="none" aria-label="{{ meme.caption | escape }}"></video>
+        {% else %}
+        <img src="{{ meme.image | relative_url }}" alt="{{ meme.caption | escape }}" loading="lazy"/>
+        {% endif %}
+        <figcaption>{{ meme.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
-<section class="memeWallSection">
-  <div class="memeWallHead">
-    <h2 class="memeWallTitle"><span class="">THE MEME WALL</span></h2>
-  </div>
-
-  {% assign memes = site.data.memes | sort: "date" | reverse %}
-  <div class="memeWall">
-    {% for meme in memes %}
-    <figure class="memeCard" data-caption="{{ meme.caption | escape }}" data-stream="{{ meme.stream | escape }}" data-full="{% if meme.full %}{{ meme.full | relative_url }}{% else %}{{ meme.image | relative_url }}{% endif %}" tabindex="0" role="button" aria-label="Expand: {{ meme.caption | escape }}">
-      <img src="{{ meme.image | relative_url }}" alt="{{ meme.caption | escape }}" loading="lazy"/>
-      <figcaption>
-        {{ meme.caption }}
-        {% if meme.stream %}<span class="memeStream">📺 {{ meme.stream }}</span>{% endif %}
-      </figcaption>
-    </figure>
-    {% endfor %}
+<section id="club" class="sec flush">
+  <div class="wrap">
+    <div class="eyebrow track">Members only · everyone&rsquo;s a member</div>
+    <h2>THE FAN CLUB</h2>
+    <div class="club">
+      <div class="card feature" aria-disabled="true"><span class="soon track">Soon</span><div class="num foil">I.</div><h3>Boyfriend Application</h3><p>Think you&rsquo;ve got what it takes? Applications open soon. Okra opinions required.</p></div>
+      <a class="card" href="{{ '/info/' | relative_url }}"><div class="num foil">II.</div><h3>Nikki Fun Facts</h3><p>Peer-review-optional facts &mdash; and submit your own.</p></a>
+      <a class="card" href="{{ '/jif/' | relative_url }}"><div class="num foil">III.</div><h3>JIF Captioner</h3><p>Caption any GIF right in your browser. It&rsquo;s pronounced JIF.</p></a>
+      <a class="card" href="{{ '/commands/' | relative_url }}"><div class="num foil">IV.</div><h3>kennyBot</h3><p>Everything the channel bot can do in chat.</p></a>
+    </div>
   </div>
 </section>
 
-<section class="homeBannerSection">
-  <img class="homeBanner" src="{{ '/assets/img/takeMeHome.jpg' | relative_url }}" alt="take me home"/>
+<section id="about" class="sec flush">
+  <div class="wrap about">
+    <img class="pic" src="{{ '/assets/img/nikki-about.jpg' | relative_url }}" alt="Nikki BreAnne" loading="lazy"/>
+    <div>
+      <div class="eyebrow track">About</div>
+      <h2>MEET NIKKI</h2>
+      <p>An actress based in Los Angeles &mdash; <em>How I Met Your Mother</em>, <em>Workaholics</em>, <em>Anger Management</em>, the BBC&rsquo;s <em>Pramface</em>, and a few action films with Bruce Willis. Science geek, former NCAA golfer (<a class="inl" href="https://www.instagram.com/p/3xQo5ZpeO_/" target="_blank" rel="noopener noreferrer">here&rsquo;s the swing</a>) and cheerleader, space-obsessed anime nerd. Streaming since April 2017: Ocarina of Time kid turned Horde raider.</p>
+      <div class="okraNote"><img class="goldOkra" src="{{ '/assets/img/Okr.png' | relative_url }}" alt=""/>nikki is okra. okra is nikki.</div>
+    </div>
+  </div>
+</section>
+
+<section id="links" class="sec flush">
+  <div class="wrap">
+    <div class="eyebrow track">Everywhere else</div>
+    <h2>THE LINKS</h2>
+    {% assign reel = site.data.links.reel %}
+    <a class="reel" href="{{ reel.url }}" target="_blank" rel="noopener noreferrer">
+      <div><div class="eyebrow track">Acting reel</div><h3>{{ reel.title }}</h3><p>{{ reel.blurb }}</p></div>
+      <div class="play" aria-hidden="true">▶</div>
+    </a>
+    <div class="dir">
+      {% for g in site.data.links.groups %}
+      <div class="group">
+        <h3 class="track">{{ g.name }}</h3>
+        {% for l in g.links %}<a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}{% if l.note %} <span>{{ l.note }}</span>{% endif %}</a>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
 {% include lightbox.html %}

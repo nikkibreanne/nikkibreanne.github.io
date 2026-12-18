@@ -3,6 +3,8 @@
 # registry (kennyBot/src/commands/registry.js). `sub: true` = subscriber-only;
 # a group with `mod: true` = moderator commands. desc may contain simple HTML
 # (use single-quoted attributes so the YAML stays double-quoted).
+# `retired: true` = the feature is switched off in chat (`!kfeature off …`); the
+# group is still documented, folded away under "Resting for now".
 - group: "Clips"
   blurb: "Catch a moment as it happens. Anyone can use this."
   commands:
@@ -24,6 +26,7 @@
       desc: "This list."
 
 - group: "Credits & the OKRAMARKET"
+  retired: true
   blurb: "Fun-money you earn by hanging out, then wager on predictions. No pay-to-win — credits can't be bought, only earned."
   commands:
     - cmd: "!credits"
@@ -45,6 +48,7 @@
       desc: "Challenge another viewer to a coin-flip duel for credits. They reply <code>!duel accept</code> or <code>!duel deny</code>; on accept both stake the wager and the winner takes the whole pot. Expires in 3 minutes."
 
 - group: "Raid game · your raider"
+  retired: true
   blurb: "The channel’s chat RPG. Grow a little hero while you hang out, and gear it up."
   commands:
     - cmd: "!create"
@@ -72,6 +76,7 @@
       desc: "Propose a real SWAP. You put up an item (by <code>!bag</code> number or name) and/or credits; the other player must put something up in return with <code>!trade counter &lt;their item # or credits&gt;</code> before it can go through — a bare <code>!trade accept</code> with nothing on their side is refused. Countering flips it back to you to <code>!trade accept</code>, counter again, or <code>!trade decline</code>. Each side only stakes from its own bag, offers expire after 5 minutes, and the swap is all-or-nothing. (Just want to give something away? Use <code>!offer</code>.)"
 
 - group: "Raid game · loot & raids"
+  retired: true
   blurb: "Chat loot drops, the weekly boss, and the leaderboard."
   commands:
     - cmd: "!grab"
@@ -98,15 +103,6 @@
   mod: true
   blurb: "For moderators running the show. Nobody else needs these."
   commands:
-    - cmd: "!market"
-      args: "open <question> | close <#> | resolve <#> <yes|no> | cancel <#>"
-      desc: "Run the OKRAMARKET — open a YES/NO market for wagering, close betting on one, resolve it to a winner (parimutuel payout), or cancel and refund every bet. Several can run at once (target each by its number)."
-    - cmd: "!market"
-      args: "queue | approve <#> | reject <#>"
-      desc: "Review viewer market suggestions and promote one to a live market."
-    - cmd: "!exp"
-      args: "on | off | auto | status"
-      desc: "EXP gate control. <code>auto</code> follows the channel's live status."
     - cmd: "!mute"
       args: "on | off | status"
       aliases: "!silence"
@@ -117,17 +113,6 @@
     - cmd: "!start"
       aliases: "!slate"
       desc: "Drop a sync point at the top of the stream so this session's clips can be lined up with the recording afterwards. Run it once as you go live."
-    - cmd: "!drop"
-      args: "[itemId]"
-      desc: "Force a loot drop right now."
-    - cmd: "!drops"
-      args: "on | off | every <min> | status"
-      desc: "Control the automatic chat-drop scheduler."
-    - cmd: "!boss"
-      args: "set <name> | next"
-      desc: "Set a custom boss, or advance to the next scripted season boss."
-    - cmd: "!raidnight"
-      desc: "Lock the roster and run the battle now."
     - cmd: "!fact"
       args: "pending | approve <#> | reject <#>"
       desc: "Review the viewer fact suggestions from <code>!fact suggest</code> — approving one publishes it straight to the <a href='/info/'>fun facts page</a>."
@@ -142,6 +127,35 @@
       args: "add [date] <text> | remove <#> | list"
       aliases: "!todos"
       desc: "Manage Nikki's <a href='/todo/'>to-do board</a> &mdash; add a dated item (date optional, defaults to today; e.g. <code>!todo add 2026-07-20 order a new mic</code>), cross one off by its number, or list the board. Chat-controlled; the page is read-only."
+    - cmd: "!kfeature"
+      args: "off | on <raidgame|okramarket> | list"
+      aliases: "!kfeat"
+      desc: "Switch a whole feature off for this channel &mdash; its commands go quiet and everything it says on its own stops. Switching the raid game off drops the season in flight; switching the OKRAMARKET off voids open markets and refunds every bet. Nothing is deleted, and <code>on</code> brings it straight back."
+
+- group: "Mod tools · raid game & OKRAMARKET"
+  mod: true
+  retired: true
+  commands:
+    - cmd: "!market"
+      args: "open <question> | close <#> | resolve <#> <yes|no> | cancel <#>"
+      desc: "Run the OKRAMARKET — open a YES/NO market for wagering, close betting on one, resolve it to a winner (parimutuel payout), or cancel and refund every bet. Several can run at once (target each by its number)."
+    - cmd: "!market"
+      args: "queue | approve <#> | reject <#>"
+      desc: "Review viewer market suggestions and promote one to a live market."
+    - cmd: "!exp"
+      args: "on | off | auto | status"
+      desc: "EXP gate control. <code>auto</code> follows the channel's live status."
+    - cmd: "!drop"
+      args: "[itemId]"
+      desc: "Force a loot drop right now."
+    - cmd: "!drops"
+      args: "on | off | every <min> | status"
+      desc: "Control the automatic chat-drop scheduler."
+    - cmd: "!boss"
+      args: "set <name> | next"
+      desc: "Set a custom boss, or advance to the next scripted season boss."
+    - cmd: "!raidnight"
+      desc: "Lock the roster and run the battle now."
     - cmd: "!season"
       args: "next | start <id> [name] | rollover <id> [name]"
       desc: "<code>!season next</code> is the one to use — it works out the tier and the season name itself, so there is nothing to remember or mistype. Rolling a season over is a <strong>PRESTIGE</strong>: every hero drops to level 1 with a fresh starter set and an empty bag, and this season's renown converts into permanent <strong>prestige</strong> — which multiplies both combat power and EXP gain forever. Classes are kept. It refuses while a raid is locked or live, and refuses once the last scripted tier has been played. <code>start</code> and <code>rollover</code> take an explicit id and name for off-script seasons."
