@@ -10,14 +10,15 @@
       <img class="wiggleOkra okraInline" src="{{ '/assets/img/Okr-white.png' | relative_url }}" alt=""/>
     </h2>
     <p class="htpIntro">
-      kennyBot is Nikki&rsquo;s helper bot &mdash; it clips moments, keeps time, remembers
-      the fun facts, runs the credits economy, and hosts the raid game.
+      kennyBot is Nikki&rsquo;s helper bot &mdash; it clips moments, keeps time, and remembers
+      the fun facts.
       Everything it understands is below; type these in Nikki&rsquo;s Twitch chat.<br/>
       <small><span class="subTag">subs</span> = subscriber-only &middot; <span class="modTag">mod</span> = moderators only</small>
     </p>
   </div>
 
-  {% for grp in site.data.commands %}
+  {% assign active = site.data.commands | where_exp: 'g', 'g.retired != true' %}
+  {% for grp in active %}
   <div class="htpPanel">
     <h3>{{ grp.group }}</h3>
     {% if grp.blurb %}<p class="htpIntro">{{ grp.blurb }}</p>{% endif %}
@@ -38,9 +39,31 @@
   </div>
   {% endfor %}
 
-  <div class="htpPanel">
-    <p class="htpAside">
-      New to the raid game? The <a href="{{ '/how-to-play/' | relative_url }}">How to Play</a> page walks through the weekly loop.
-    </p>
+  {% assign resting = site.data.commands | where: 'retired', true %}
+  {% if resting.size > 0 %}
+  <details class="htpPanel retiredFold">
+    <summary>💤 Resting for now &mdash; the raid game &amp; the OKRAMARKET</summary>
+    <p class="htpIntro">These are switched off in chat at the moment, so kennyBot won&rsquo;t answer them. Kept here for the record &mdash; and for if they come back.</p>
+  {% for grp in resting %}
+  <div class="htpPanel htpRetired">
+    <h3>{{ grp.group }}</h3>
+    {% if grp.blurb %}<p class="htpIntro">{{ grp.blurb }}</p>{% endif %}
+    <ul class="cmdList">
+      {% for c in grp.commands %}
+      <li class="cmdRow{% if c.sub %} cmdSub{% endif %}{% if grp.mod %} cmdMod{% endif %}">
+        <div class="cmdSyntax">
+          <code>{{ c.cmd }}{% if c.args %} {{ c.args | escape }}{% endif %}</code>
+          {% if c.sub %}<span class="subTag">subs</span>{% endif %}
+          {% if c.sub_note %}<span class="subTag">{{ c.sub_note }}</span>{% endif %}
+          {% if grp.mod %}<span class="modTag">mod</span>{% endif %}
+          {% if c.aliases %}<span class="cmdAlias">also: {{ c.aliases }}</span>{% endif %}
+        </div>
+        <div class="cmdDesc">{{ c.desc }}</div>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
+  {% endfor %}
+  </details>
+  {% endif %}
 </section>

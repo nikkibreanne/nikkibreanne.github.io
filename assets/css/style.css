@@ -677,3 +677,13 @@ body {
 .okraHomeLink { text-decoration: none; color: inherit; display: inline-block; cursor: pointer; }
 .okraHomeLink:hover .siteTitle { filter: brightness(1.15); }
 .gameCta { display: inline-block; margin: 0.2em auto 0.9em; font-size: 1.15em; padding: 0.55em 1.4em; }
+
+/* Retired features (raid game, OKRAMARKET): the pages stay up, quietly labelled. */
+.retiredBanner {
+  max-width: 900px; margin: 1em auto; padding: 0.7em 1em;
+  background: #fffbe8; color: #4a4a2a; border: 2px dashed #b9a84a; border-radius: 12px;
+  text-align: center; font-size: 1.02em;
+}
+.retiredBanner a { color: #2f5f12; font-weight: bold; }
+.retiredFold > summary { cursor: pointer; font-weight: bold; font-size: 1.1em; }
+.htpRetired { opacity: 0.72; }

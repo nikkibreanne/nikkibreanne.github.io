@@ -31,6 +31,13 @@
   {% endif %}
 
   <main>
+    {% if page.retired %}
+    <aside class="retiredBanner" role="note">
+      <strong>💤 Resting for now.</strong>
+      {{ page.retired }} is switched off in chat at the moment, so this page won&rsquo;t change.
+      <a href="{{ '/' | relative_url }}">Back to OKRAFANS →</a>
+    </aside>
+    {% endif %}
     {{ content }}
   </main>
 
@@ -47,8 +54,6 @@
       <p class="footerSong"><a href="https://www.youtube.com/watch?v=1vrEljMfXYo" target="_blank" rel="noopener noreferrer">🎵 Nikki&rsquo;s Favorite Song</a></p>
       <nav class="footerNav" aria-label="Site pages">
         <a href="{{ '/' | relative_url }}">🏠 Home</a>
-        <a href="{{ '/raid/' | relative_url }}">🗡️ Raid Game</a>
-        <a href="{{ '/okramarket/' | relative_url }}">📈 OKRAMARKET</a>
         <a href="{{ '/info/' | relative_url }}">🌟 Nikki Fun Facts</a>
         <a href="{{ '/jif/' | relative_url }}">🎞️ JIF Captioner</a>
         <a href="{{ '/commands/' | relative_url }}">🤖 Commands</a>
