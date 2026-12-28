@@ -8,7 +8,8 @@
  *
  *   1. asks Twitch who the token belongs to, and that it was issued to OUR app
  *      (never trusts a user id or login sent by the browser);
- *   2. asks Twitch whether that account currently subscribes to the channel;
+ *   2. asks Twitch whether that account currently subscribes to the channel
+ *      (the channel owner is the one exception, and is always let in);
  *   3. allows one application per Twitch account, validates every answer, and
  *      appends one row. The token itself is never stored.
  *
@@ -79,14 +80,18 @@ function handle_(e) {
 
   var broadcasterId = broadcasterId_(channel, req.token, clientId);
   if (!broadcasterId) return { ok: false, error: 'server_error' };
-  var sub = checkSub_(broadcasterId, who.user_id, req.token, clientId);
+  // The one special case: the channel owner can't subscribe to their own
+  // channel, so they're let through without asking Twitch about a sub.
+  var isBroadcaster = String(who.user_id) === String(broadcasterId);
+  var sub = isBroadcaster ? { tier: 'broadcaster', is_gift: false }
+                          : checkSub_(broadcasterId, who.user_id, req.token, clientId);
   if (sub === undefined) return { ok: false, error: 'server_error' };
 
   var sheet = sheet_();
   var applied = findRow_(sheet, who.user_id) > 0;
 
   if (req.action === 'status') {
-    return { ok: true, login: who.login, subscribed: !!sub, applied: applied, open: open };
+    return { ok: true, login: who.login, subscribed: !!sub, broadcaster: isBroadcaster, applied: applied, open: open };
   }
 
   // action === 'apply'
@@ -199,7 +204,7 @@ function clean_(v, max) {
 }
 
 function tierName_(tier) {
-  return { '1000': 'Tier 1', '2000': 'Tier 2', '3000': 'Tier 3' }[tier] || String(tier || '');
+  return { '1000': 'Tier 1', '2000': 'Tier 2', '3000': 'Tier 3', broadcaster: 'Broadcaster' }[tier] || String(tier || '');
 }
 
 function json_(obj) {

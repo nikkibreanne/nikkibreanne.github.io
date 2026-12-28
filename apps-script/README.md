@@ -6,7 +6,10 @@ bound to a private Google Sheet, and for every submission it:
 
 1. asks Twitch who the login token belongs to, and that it was issued to the
    okrafans Twitch app (it never trusts a name or id sent by the browser);
-2. asks Twitch whether that account currently subscribes to the channel;
+2. asks Twitch whether that account currently subscribes to the channel.
+   The one exception is the channel owner (`BROADCASTER_LOGIN` itself), who
+   can't subscribe to their own channel and is always let in. Their row's sub
+   tier reads "Broadcaster";
 3. allows one application per Twitch account, validates every answer, stores
    formulas as plain text, and appends one row. It never stores the token.
 
@@ -82,7 +85,7 @@ the page is static, so only the script can refuse a submission.
 
 | Phase     | `apply.status` | `APPLICATIONS_OPEN` | What visitors see |
 |-----------|----------------|---------------------|-------------------|
-| Review    | `preview`      | `false`             | `/apply/` says "opening soon"; `/apply/?preview` runs the real Twitch login and sub check (non-subs can still click through to read the questions) with submitting disabled |
+| Review    | `preview`      | `false`             | `/apply/` says "opening soon"; `/apply/?preview` runs the real Twitch login and sub check with submitting disabled; the questions show only after a login that passes |
 | Live      | `open`         | `true`              | the real application |
 | Over      | `closed`       | `false`             | "applications are closed" |
 
