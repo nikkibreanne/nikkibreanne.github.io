@@ -11,3 +11,12 @@ exclude:
   - README.md
   - vendor
   - docs        # committed project docs, but not rendered as site pages
+  - apps-script # the Boyfriend Application's Google Apps Script backend (not a page)
+
+# Boyfriend Application (/apply/). Both values are public by design: the Twitch
+# app is a public client (no secret), and the Apps Script endpoint checks every
+# login and sub itself. Leave either empty and /apply/ shows "opening soon".
+apply:
+  twitch_client_id: "ugnpw8w18xa4rqs0u978wez09pktdt"
+  endpoint: ""   # the Apps Script web app's /exec URL
+  channel: nikkibreanne

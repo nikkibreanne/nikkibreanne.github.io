@@ -1,0 +1,49 @@
+# Boyfriend Application — the questions on /apply/.
+#
+# PLACEHOLDER COPY: wording still to be reviewed. Keep `id`, `max` and
+# `options` in step with FIELDS in apps-script/Code.gs (the script is what
+# actually accepts or rejects an answer); `node --test 'apps-script/test/*.test.mjs'`
+# fails if they drift.
+#
+#   type:  short (one line) · long (paragraph) · choice (pick one of options)
+#   hint:  small grey line under the question (optional)
+
+intro: >-
+  Nikki is accepting applications. Subscribers only — standards must be
+  maintained. Answer honestly; she may read yours on stream.
+
+questions:
+  - id: call_me
+    label: What should Nikki call you?
+    type: short
+    max: 60
+    required: true
+  - id: pitch
+    label: Why you? Make your case.
+    type: long
+    max: 1000
+    required: true
+  - id: okra
+    label: Your honest opinion of okra.
+    type: short
+    max: 200
+    required: true
+    hint: There is a right answer.
+  - id: first_date
+    label: Plan the perfect first date.
+    type: long
+    max: 1000
+    required: true
+  - id: red_flag
+    label: One red flag you'll admit to.
+    type: short
+    max: 200
+    required: false
+  - id: faction
+    label: Horde or Alliance?
+    type: choice
+    options: [Horde, Alliance]
+    max: 20
+    required: true
+
+adult_label: I'm 18 or older, and I understand this is a bit.
