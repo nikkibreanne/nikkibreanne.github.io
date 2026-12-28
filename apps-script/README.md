@@ -82,7 +82,7 @@ the page is static, so only the script can refuse a submission.
 
 | Phase     | `apply.status` | `APPLICATIONS_OPEN` | What visitors see |
 |-----------|----------------|---------------------|-------------------|
-| Review    | `preview`      | `false`             | `/apply/` says "opening soon"; `/apply/?preview` shows the questions read-only, with no login and submit disabled |
+| Review    | `preview`      | `false`             | `/apply/` says "opening soon"; `/apply/?preview` runs the real Twitch login and sub check (non-subs can still click through to read the questions) with submitting disabled |
 | Live      | `open`         | `true`              | the real application |
 | Over      | `closed`       | `false`             | "applications are closed" |
 

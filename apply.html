@@ -14,6 +14,8 @@ noindex: true
     <div class="rule"></div>
   </div>
 
+  <p class="applyPreview" data-preview hidden><strong class="track">Preview</strong> This is the real subscriber check applicants go through, but submissions are switched off.</p>
+
   <!-- One view shows at a time; the script below picks it. -->
   <div class="applyView" data-view="loading"><p class="applyNote">One moment&hellip;</p></div>
 
@@ -46,6 +48,7 @@ noindex: true
       <button class="btn line" type="button" data-action="recheck">I just subbed &mdash; check again</button>
     </div>
     <p class="applyFine">Wrong account? <button class="linkish" type="button" data-action="switch">Log in as someone else</button></p>
+    <p class="applyFine" data-preview-skip hidden>Previewing? <button class="linkish" type="button" data-action="skip">See the questions anyway</button></p>
   </div>
 
   <div class="applyView" data-view="applied" hidden>
@@ -55,7 +58,6 @@ noindex: true
   </div>
 
   <div class="applyView" data-view="form" hidden>
-    <p class="applyPreview" data-preview hidden><strong class="track">Preview</strong> This is what applicants will see. Submissions are switched off.</p>
     <p class="applySigned">Applying as <b data-login></b> &middot; <button class="linkish" type="button" data-action="switch">not you?</button></p>
     <form class="applyForm" novalidate>
       {% for q in app.questions %}
@@ -106,7 +108,8 @@ noindex: true
     status: {{ site.apply.status | default: 'open' | jsonify }}, // preview · open · closed
     scope: 'user:read:subscriptions'
   };
-  var TOKEN_KEY = 'okraApplyToken', STATE_KEY = 'okraApplyState', LOGIN_KEY = 'okraApplyLogin';
+  var TOKEN_KEY = 'okraApplyToken', STATE_KEY = 'okraApplyState', LOGIN_KEY = 'okraApplyLogin', PREVIEW_KEY = 'okraApplyPreview';
+  var PREVIEW = false;
   var root = document.querySelector('.apply');
   var form = root.querySelector('.applyForm');
 
@@ -171,7 +174,7 @@ noindex: true
       if (!r.ok) return r.error === 'login_expired' ? expired() : failed();
       store(function (s) { s.setItem(LOGIN_KEY, r.login); });
       if (r.applied) return show('applied', r.login);
-      if (!r.open) return show('ended');
+      if (!r.open && !PREVIEW) return show('ended');
       show(r.subscribed ? 'form' : 'nosub', r.login);
     }).catch(function () { failed(); });
   }
@@ -204,6 +207,7 @@ noindex: true
   });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (PREVIEW) return; // preview never sends anything
     var a = answers();
     var bad = validate(a);
     if (bad) { var el = form.querySelector('[data-q="' + bad + '"] input, [data-q="' + bad + '"] textarea'); if (el) el.focus(); return; }
@@ -230,25 +234,32 @@ noindex: true
     if (act === 'login') login(false);
     else if (act === 'switch') { forget(); login(true); }
     else if (act === 'recheck') check();
+    else if (act === 'skip' && PREVIEW) show('form', store(function (s) { return s.getItem(LOGIN_KEY); }));
   });
 
   // Local previews only: ?demo=<view> shows a view without Twitch or the backend.
   var demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo');
   if (demo) { show(demo, 'okra_enjoyer'); return; }
 
-  // ?preview shows the questions read-only (no login, nothing sent) so they
-  // can be reviewed before launch. Harmless if found: the script refuses
-  // submissions while APPLICATIONS_OPEN is false.
-  if (CFG.status !== 'open' && new URLSearchParams(location.search).has('preview')) {
+  // ?preview, before launch: the real Twitch login and sub check, so a reviewer
+  // sees the gate applicants hit, with submitting disabled. Remembered for the
+  // tab because Twitch's return address can't carry ?preview. Harmless if
+  // found: the script refuses submissions while APPLICATIONS_OPEN is false.
+  if (CFG.status !== 'open') {
+    var asked = new URLSearchParams(location.search).has('preview');
+    if (asked) store(function (s) { s.setItem(PREVIEW_KEY, '1'); });
+    PREVIEW = asked || store(function (s) { return s.getItem(PREVIEW_KEY); }) === '1';
+  }
+  if (PREVIEW) {
     root.querySelector('[data-preview]').hidden = false;
-    root.querySelector('.applySigned').hidden = true;
+    root.querySelector('[data-preview-skip]').hidden = false;
     var sb = form.querySelector('[type="submit"]');
     sb.disabled = true; sb.textContent = 'Submissions open soon'; sb.classList.add('isPreview');
-    show('form');
-    return;
+    if (!CFG.clientId || !CFG.endpoint) { root.querySelector('.applySigned').hidden = true; show('form'); return; }
+  } else {
+    if (CFG.status === 'closed') { show('ended'); return; }
+    if (CFG.status !== 'open' || !CFG.clientId || !CFG.endpoint) { show('closed'); return; }
   }
-  if (CFG.status === 'closed') { show('ended'); return; }
-  if (CFG.status !== 'open' || !CFG.clientId || !CFG.endpoint) { show('closed'); return; }
   var msg = takeRedirect();
   if (msg) { forget(); show('locked'); flash('locked', msg); return; }
   check();

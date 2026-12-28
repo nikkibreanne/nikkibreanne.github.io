@@ -20,8 +20,9 @@ apply:
   twitch_client_id: "ugnpw8w18xa4rqs0u978wez09pktdt"
   endpoint: "https://script.google.com/macros/s/AKfycbxTxUt3Vfp_zrKabxFsIER0m_y0EcG6W4VmSlwq6SF_IP3grGwCH3Xn3fICI1BgV4qn/exec"   # the Apps Script web app's /exec URL
   channel: nikkibreanne
-  # preview: /apply/ says "opening soon"; /apply/?preview shows the questions
-  #          read-only for review. Keep APPLICATIONS_OPEN=false in the script.
+  # preview: /apply/ says "opening soon"; /apply/?preview runs the real Twitch
+  #          login + sub check with submitting disabled, for review. Keep
+  #          APPLICATIONS_OPEN=false in the script.
   # open:    live. Set APPLICATIONS_OPEN=true in the script too.
   # closed:  /apply/ says applications are closed.
   status: preview
