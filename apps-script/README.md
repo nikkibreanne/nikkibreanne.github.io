@@ -74,6 +74,18 @@ For a live test without your own sub to Nikki, set `BROADCASTER_LOGIN` to a
 channel you do sub to, apply, then delete your test row and switch it back.
 There is deliberately no bypass in the code.
 
+## Launch phases
+
+`_config.yml` → `apply.status` controls the page. Keep the script's
+`APPLICATIONS_OPEN` property in step with it, because that is the real lock:
+the page is static, so only the script can refuse a submission.
+
+| Phase     | `apply.status` | `APPLICATIONS_OPEN` | What visitors see |
+|-----------|----------------|---------------------|-------------------|
+| Review    | `preview`      | `false`             | `/apply/` says "opening soon"; `/apply/?preview` shows the questions read-only, with no login and submit disabled |
+| Live      | `open`         | `true`              | the real application |
+| Over      | `closed`       | `false`             | "applications are closed" |
+
 ## Reviewing and closing
 
 - Tick **Selected** on the applications Nikki should see on stream.

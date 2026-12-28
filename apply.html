@@ -55,6 +55,7 @@ noindex: true
   </div>
 
   <div class="applyView" data-view="form" hidden>
+    <p class="applyPreview" data-preview hidden><strong class="track">Preview</strong> This is what applicants will see. Submissions are switched off.</p>
     <p class="applySigned">Applying as <b data-login></b> &middot; <button class="linkish" type="button" data-action="switch">not you?</button></p>
     <form class="applyForm" novalidate>
       {% for q in app.questions %}
@@ -102,6 +103,7 @@ noindex: true
   var CFG = {
     clientId: {{ site.apply.twitch_client_id | jsonify }},
     endpoint: {{ site.apply.endpoint | jsonify }},
+    status: {{ site.apply.status | default: 'open' | jsonify }}, // preview · open · closed
     scope: 'user:read:subscriptions'
   };
   var TOKEN_KEY = 'okraApplyToken', STATE_KEY = 'okraApplyState', LOGIN_KEY = 'okraApplyLogin';
@@ -234,7 +236,19 @@ noindex: true
   var demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo');
   if (demo) { show(demo, 'okra_enjoyer'); return; }
 
-  if (!CFG.clientId || !CFG.endpoint) { show('closed'); return; }
+  // ?preview shows the questions read-only (no login, nothing sent) so they
+  // can be reviewed before launch. Harmless if found: the script refuses
+  // submissions while APPLICATIONS_OPEN is false.
+  if (CFG.status !== 'open' && new URLSearchParams(location.search).has('preview')) {
+    root.querySelector('[data-preview]').hidden = false;
+    root.querySelector('.applySigned').hidden = true;
+    var sb = form.querySelector('[type="submit"]');
+    sb.disabled = true; sb.textContent = 'Submissions open soon'; sb.classList.add('isPreview');
+    show('form');
+    return;
+  }
+  if (CFG.status === 'closed') { show('ended'); return; }
+  if (CFG.status !== 'open' || !CFG.clientId || !CFG.endpoint) { show('closed'); return; }
   var msg = takeRedirect();
   if (msg) { forget(); show('locked'); flash('locked', msg); return; }
   check();
