@@ -18,5 +18,5 @@ exclude:
 # login and sub itself. Leave either empty and /apply/ shows "opening soon".
 apply:
   twitch_client_id: "ugnpw8w18xa4rqs0u978wez09pktdt"
-  endpoint: ""   # the Apps Script web app's /exec URL
+  endpoint: "https://script.google.com/macros/s/AKfycbxTxUt3Vfp_zrKabxFsIER0m_y0EcG6W4VmSlwq6SF_IP3grGwCH3Xn3fICI1BgV4qn/exec"   # the Apps Script web app's /exec URL
   channel: nikkibreanne
