@@ -15,7 +15,13 @@ const here = new URL('.', import.meta.url);
 const SOURCE = readFileSync(new URL('../Code.gs', here), 'utf8');
 const CLIENT_ID = 'okrafansclientid0000000000000';
 const TOKEN = 'abcdefghijklmnopqrstuvwxyz0123';
-const ANSWERS = { call_me: 'Okra Enjoyer', pitch: 'I bring snacks.', okra: 'Delicious.', first_date: 'Raid night.', red_flag: '', faction: 'Horde' };
+const ANSWERS = {
+  call_me: 'Okra Enjoyer', faction: 'Horde', gif: 'JIF', socks: 'Never', spider: 'The hero',
+  matcha: 'Guard it with your life', one_more: 'Open the next pack', music: 'Metal, EDM, K-pop',
+  ghost: 'Greenies.', binder: 'By vibes.', chat: 'I bring snacks.', first_date: 'Raid night.', pitch: 'I carry binders.',
+};
+// Column of a question's answer in the sheet row (after the 6 fixed columns).
+const COL = Object.fromEntries(Object.keys(ANSWERS).map((k, i) => [k, 6 + i]));
 
 function makeEnv({ props = {}, twitch = {} } = {}) {
   const store = { TWITCH_CLIENT_ID: CLIENT_ID, BROADCASTER_LOGIN: 'nikkibreanne', ...props };
@@ -73,7 +79,7 @@ test('a subscriber can apply once; the row holds Twitch-verified identity, never
   assert.equal(rows.length, 2); // header + one application
   const row = rows[1];
   assert.deepEqual(plain(row.slice(1, 6)), ['111', 'fan1', 'Tier 1', 'no', false]);
-  assert.deepEqual(plain(row.slice(6)), ['Okra Enjoyer', 'I bring snacks.', 'Delicious.', 'Raid night.', '', 'Horde']);
+  assert.deepEqual(plain(row.slice(6)), Object.values(ANSWERS));
   assert.ok(!JSON.stringify(rows).includes(TOKEN));
   assert.equal(post(apply()).error, 'already_applied');
   assert.equal(post({ action: 'status', token: TOKEN }).applied, true);
@@ -134,27 +140,35 @@ test('the 18+ confirmation is required', () => {
   assert.deepEqual(post(apply({ adult: 'true' })), { ok: false, error: 'invalid_answers', field: 'adult' });
 });
 
+test('every question is required, and an empty answer names the field', () => {
+  const { post } = makeEnv();
+  for (const id of Object.keys(ANSWERS)) {
+    assert.deepEqual(post(apply({ answers: { ...ANSWERS, [id]: '' } })), { ok: false, error: 'invalid_answers', field: id });
+  }
+});
+
 test('answers are validated: required, length, type and choice options', () => {
   const { post } = makeEnv();
   assert.equal(post(apply({ answers: { ...ANSWERS, pitch: '   ' } })).field, 'pitch');
   assert.equal(post(apply({ answers: { ...ANSWERS, call_me: 'x'.repeat(61) } })).field, 'call_me');
-  assert.equal(post(apply({ answers: { ...ANSWERS, okra: { evil: true } } })).field, 'okra');
+  assert.equal(post(apply({ answers: { ...ANSWERS, music: { evil: true } } })).field, 'music');
   assert.equal(post(apply({ answers: { ...ANSWERS, faction: 'Scourge' } })).field, 'faction');
   assert.equal(post(apply({ answers: null })).error, 'invalid_answers');
 });
 
 test('spreadsheet formulas are stored as text', () => {
   const { post, rows } = makeEnv();
-  post(apply({ answers: { ...ANSWERS, call_me: '=IMPORTXML("http://x","//a")', okra: '+1', red_flag: '@me' } }));
-  assert.equal(rows[1][6], `'=IMPORTXML("http://x","//a")`);
-  assert.equal(rows[1][8], "'+1");
-  assert.equal(rows[1][10], "'@me");
+  post(apply({ answers: { ...ANSWERS, call_me: '=IMPORTXML("http://x","//a")', music: '+1', ghost: '@me', binder: '-2' } }));
+  assert.equal(rows[1][COL.call_me], `'=IMPORTXML("http://x","//a")`);
+  assert.equal(rows[1][COL.music], "'+1");
+  assert.equal(rows[1][COL.ghost], "'@me");
+  assert.equal(rows[1][COL.binder], "'-2");
 });
 
 test('control characters are stripped and whitespace trimmed', () => {
   const { post, rows } = makeEnv();
   post(apply({ answers: { ...ANSWERS, pitch: '  line one\r\nline two\u0007  ' } }));
-  assert.equal(rows[1][7], 'line one\nline two');
+  assert.equal(rows[1][COL.pitch], 'line one\nline two');
 });
 
 test('APPLICATIONS_OPEN=false closes applications but status still works', () => {

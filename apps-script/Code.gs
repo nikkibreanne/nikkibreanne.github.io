@@ -23,12 +23,19 @@
  */
 
 var FIELDS = [
-  { id: 'call_me',    label: 'What should Nikki call you?',     max: 60,   required: true },
-  { id: 'pitch',      label: 'Why you? Make your case.',         max: 1000, required: true },
-  { id: 'okra',       label: 'Your honest opinion of okra.',     max: 200,  required: true },
-  { id: 'first_date', label: 'Plan the perfect first date.',     max: 1000, required: true },
-  { id: 'red_flag',   label: "One red flag you'll admit to.",    max: 200,  required: false },
-  { id: 'faction',    label: 'Horde or Alliance?',               max: 20,   required: true, options: ['Horde', 'Alliance'] }
+  { id: "call_me", label: "What should Nikki call you?", max: 60, required: true },
+  { id: "faction", label: "Horde or Alliance?", max: 20, required: true, options: ["Horde","Alliance"] },
+  { id: "gif", label: "How do you pronounce GIF?", max: 20, required: true, options: ["JIF","GIF"] },
+  { id: "socks", label: "Socks in bed?", max: 60, required: true, options: ["Always","Never","One foot out for temperature control"] },
+  { id: "spider", label: "There's a spider on the wall. You are…", max: 60, required: true, options: ["The hero","The negotiator","Already in the car"] },
+  { id: "matcha", label: "Her matcha is three days old. You…", max: 60, required: true, options: ["Toss it","Guard it with your life","Drink it to prove your love"] },
+  { id: "one_more", label: "It's hour 30 of the stream and she says “one more pack.” You…", max: 60, required: true, options: ["Open the next pack","Make fresh matcha","Say goodnight and accept the ban"] },
+  { id: "music", label: "Name your three favourite music genres.", max: 200, required: true },
+  { id: "ghost", label: "Ghost is reviewing your application. What's your bribe?", max: 200, required: true },
+  { id: "binder", label: "Describe your card binder organisation system.", max: 600, required: true },
+  { id: "chat", label: "Chat is her longest relationship. Why will they approve of you?", max: 600, required: true },
+  { id: "first_date", label: "Plan the perfect first date.", max: 1000, required: true },
+  { id: "pitch", label: "Closing argument. Why you?", max: 1000, required: true }
 ];
 
 var SHEET_NAME = 'Applications';

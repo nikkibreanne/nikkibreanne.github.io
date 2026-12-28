@@ -1,6 +1,7 @@
 # Boyfriend Application — the questions on /apply/.
 #
-# PLACEHOLDER COPY: wording still to be reviewed. Keep `id`, `max` and
+# Questions drafted from recurring bits in ten streams of chat logs (Oct-Nov
+# 2026); copy still to be reviewed. Keep `id`, `max` and
 # `options` in step with FIELDS in apps-script/Code.gs (the script is what
 # actually accepts or rejects an answer); `node --test 'apps-script/test/*.test.mjs'`
 # fails if they drift.
@@ -18,32 +19,76 @@ questions:
     type: short
     max: 60
     required: true
-  - id: pitch
-    label: Why you? Make your case.
-    type: long
-    max: 1000
-    required: true
-  - id: okra
-    label: Your honest opinion of okra.
-    type: short
-    max: 200
-    required: true
-    hint: There is a right answer.
-  - id: first_date
-    label: Plan the perfect first date.
-    type: long
-    max: 1000
-    required: true
-  - id: red_flag
-    label: One red flag you'll admit to.
-    type: short
-    max: 200
-    required: false
   - id: faction
     label: Horde or Alliance?
     type: choice
     options: [Horde, Alliance]
     max: 20
+    required: true
+    hint: There is a wrong answer.
+  - id: gif
+    label: How do you pronounce GIF?
+    type: choice
+    options: [JIF, GIF]
+    max: 20
+    required: true
+    hint: The site has a JIF Captioner. Choose carefully.
+  - id: socks
+    label: Socks in bed?
+    type: choice
+    options: [Always, Never, One foot out for temperature control]
+    max: 60
+    required: true
+  - id: spider
+    label: There's a spider on the wall. You are…
+    type: choice
+    options: [The hero, The negotiator, Already in the car]
+    max: 60
+    required: true
+  - id: matcha
+    label: Her matcha is three days old. You…
+    type: choice
+    options: [Toss it, Guard it with your life, Drink it to prove your love]
+    max: 60
+    required: true
+  - id: one_more
+    label: "It's hour 30 of the stream and she says “one more pack.” You…"
+    type: choice
+    options: [Open the next pack, Make fresh matcha, Say goodnight and accept the ban]
+    max: 60
+    required: true
+  - id: music
+    label: Name your three favourite music genres.
+    type: short
+    max: 200
+    required: true
+    hint: Country doesn't count. Country is a punishment.
+  - id: ghost
+    label: Ghost is reviewing your application. What's your bribe?
+    type: short
+    max: 200
+    required: true
+  - id: binder
+    label: Describe your card binder organisation system.
+    type: long
+    max: 600
+    required: true
+    hint: Wrong answers will be laminated.
+  - id: chat
+    label: Chat is her longest relationship. Why will they approve of you?
+    type: long
+    max: 600
+    required: true
+  - id: first_date
+    label: Plan the perfect first date.
+    type: long
+    max: 1000
+    required: true
+    hint: It starts at 2am. She'll be ready in two secs.
+  - id: pitch
+    label: Closing argument. Why you?
+    type: long
+    max: 1000
     required: true
 
 adult_label: I'm 18 or older, and I understand this is a bit.
