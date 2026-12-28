@@ -48,7 +48,6 @@ noindex: true
       <button class="btn line" type="button" data-action="recheck">I just subbed &mdash; check again</button>
     </div>
     <p class="applyFine">Wrong account? <button class="linkish" type="button" data-action="switch">Log in as someone else</button></p>
-    <p class="applyFine" data-preview-skip hidden>Previewing? <button class="linkish" type="button" data-action="skip">See the questions anyway</button></p>
   </div>
 
   <div class="applyView" data-view="applied" hidden>
@@ -234,7 +233,6 @@ noindex: true
     if (act === 'login') login(false);
     else if (act === 'switch') { forget(); login(true); }
     else if (act === 'recheck') check();
-    else if (act === 'skip' && PREVIEW) show('form', store(function (s) { return s.getItem(LOGIN_KEY); }));
   });
 
   // Local previews only: ?demo=<view> shows a view without Twitch or the backend.
@@ -242,7 +240,8 @@ noindex: true
   if (demo) { show(demo, 'okra_enjoyer'); return; }
 
   // ?preview, before launch: the real Twitch login and sub check, so a reviewer
-  // sees the gate applicants hit, with submitting disabled. Remembered for the
+  // sees the gate applicants hit, with submitting disabled. The questions only
+  // ever appear after a login that passes the check. Remembered for the
   // tab because Twitch's return address can't carry ?preview. Harmless if
   // found: the script refuses submissions while APPLICATIONS_OPEN is false.
   if (CFG.status !== 'open') {
@@ -252,10 +251,9 @@ noindex: true
   }
   if (PREVIEW) {
     root.querySelector('[data-preview]').hidden = false;
-    root.querySelector('[data-preview-skip]').hidden = false;
     var sb = form.querySelector('[type="submit"]');
     sb.disabled = true; sb.textContent = 'Submissions open soon'; sb.classList.add('isPreview');
-    if (!CFG.clientId || !CFG.endpoint) { root.querySelector('.applySigned').hidden = true; show('form'); return; }
+    if (!CFG.clientId || !CFG.endpoint) { show('closed'); return; }
   } else {
     if (CFG.status === 'closed') { show('ended'); return; }
     if (CFG.status !== 'open' || !CFG.clientId || !CFG.endpoint) { show('closed'); return; }
