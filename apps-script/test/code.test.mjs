@@ -70,7 +70,7 @@ const apply = (extra = {}) => ({ action: 'apply', token: TOKEN, adult: true, ans
 
 test('status reports the login, sub and applied state', () => {
   const { post } = makeEnv();
-  assert.deepEqual(post({ action: 'status', token: TOKEN }), { ok: true, login: 'fan1', subscribed: true, applied: false, open: true });
+  assert.deepEqual(post({ action: 'status', token: TOKEN }), { ok: true, login: 'fan1', subscribed: true, broadcaster: false, applied: false, open: true });
 });
 
 test('a subscriber can apply once; the row holds Twitch-verified identity, never the token', () => {
@@ -97,6 +97,25 @@ test('non-subscribers are refused (Twitch answers 404)', () => {
   assert.equal(post({ action: 'status', token: TOKEN }).subscribed, false);
   assert.equal(post(apply()).error, 'not_subscribed');
   assert.equal(rows.length, 1); // header only
+});
+
+test('the broadcaster is let in without a sub check, as the one special case', () => {
+  const { post, rows, calls } = makeEnv({ twitch: {
+    validate: { status: 200, body: { client_id: CLIENT_ID, login: 'nikkibreanne', user_id: '999', scopes: ['user:read:subscriptions'] } },
+    sub: { status: 404, body: {} }, // Twitch has no self-sub; must not be consulted
+  } });
+  assert.deepEqual(post({ action: 'status', token: TOKEN }), { ok: true, login: 'nikkibreanne', subscribed: true, broadcaster: true, applied: false, open: true });
+  assert.equal(post(apply()).ok, true);
+  assert.deepEqual(plain(rows[1].slice(1, 5)), ['999', 'nikkibreanne', 'Broadcaster', 'no']);
+  assert.equal(calls.filter((c) => c.url.includes('/subscriptions/user')).length, 0);
+});
+
+test('only the broadcaster is special: another non-sub is still refused', () => {
+  const { post } = makeEnv({ twitch: { sub: { status: 404, body: {} } } });
+  const r = post({ action: 'status', token: TOKEN });
+  assert.equal(r.subscribed, false);
+  assert.equal(r.broadcaster, false);
+  assert.equal(post(apply()).error, 'not_subscribed');
 });
 
 test('a token issued to a different Twitch app is rejected', () => {
