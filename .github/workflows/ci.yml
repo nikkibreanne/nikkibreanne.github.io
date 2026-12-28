@@ -72,3 +72,16 @@ jobs:
             --checks Links,Images,Scripts \
             --ignore-empty-alt \
             --no-enforce-https
+
+  apps-script:
+    name: apps-script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # Ruby (preinstalled on the runner) parses _data/application.yml for the
+      # check that the script's questions match the page's.
+      - name: Test the Boyfriend Application backend
+        run: node --test 'apps-script/test/*.test.mjs'

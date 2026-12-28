@@ -1,0 +1,267 @@
+---
+layout: default
+title: Boyfriend Application — OKRAFANS
+description: Think you've got what it takes? Subscribers may apply. Okra opinions required.
+permalink: /apply/
+noindex: true
+---
+{% assign app = site.data.application %}
+<section class="apply">
+  <div class="applyHead">
+    <div class="eyebrow track">Members only · subscribers may apply</div>
+    <h1>THE BOYFRIEND<br/><span class="foil">APPLICATION</span></h1>
+    <p class="applyIntro">{{ app.intro }}</p>
+    <div class="rule"></div>
+  </div>
+
+  <p class="applyPreview" data-preview hidden><strong class="track">Preview</strong> This is the real subscriber check applicants go through, but submissions are switched off.</p>
+
+  <!-- One view shows at a time; the script below picks it. -->
+  <div class="applyView" data-view="loading"><p class="applyNote">One moment&hellip;</p></div>
+
+  <div class="applyView" data-view="closed" hidden>
+    <h2 class="track">Opening soon</h2>
+    <p>Applications aren&rsquo;t open yet. Polish your okra opinions and check back.</p>
+    <a class="btn line" href="{{ '/' | relative_url }}">Back to OKRAFANS</a>
+  </div>
+
+  <div class="applyView" data-view="ended" hidden>
+    <h2 class="track">Applications are closed</h2>
+    <p>The desk is shut. Thank you to everyone who applied &mdash; watch the stream to find out how it went.</p>
+    <a class="btn line" href="https://www.twitch.tv/{{ site.apply.channel }}" target="_blank" rel="noopener noreferrer">Watch on Twitch</a>
+  </div>
+
+  <div class="applyView" data-view="locked" hidden>
+    <h2 class="track">Step one: prove you&rsquo;re a sub</h2>
+    <p>Log in with Twitch so we can check you subscribe to Nikki. That&rsquo;s all we ask Twitch &mdash; we never see your password, your other subs, or anything else.</p>
+    <p class="applyFlash" data-flash hidden></p>
+    <button class="btn gold twitchLogin" type="button" data-action="login">Log in with Twitch</button>
+  </div>
+
+  <div class="applyView" data-view="checking" hidden><p class="applyNote">Checking your sub&hellip;</p></div>
+
+  <div class="applyView" data-view="nosub" hidden>
+    <h2 class="track">Subscribers only</h2>
+    <p>Signed in as <b data-login></b>, but we can&rsquo;t find a sub to Nikki on that account. Standards must be maintained.</p>
+    <div class="applyBtns">
+      <a class="btn gold" href="https://www.twitch.tv/subs/{{ site.apply.channel }}" target="_blank" rel="noopener noreferrer">Subscribe on Twitch</a>
+      <button class="btn line" type="button" data-action="recheck">I just subbed &mdash; check again</button>
+    </div>
+    <p class="applyFine">Wrong account? <button class="linkish" type="button" data-action="switch">Log in as someone else</button></p>
+    <p class="applyFine" data-preview-skip hidden>Previewing? <button class="linkish" type="button" data-action="skip">See the questions anyway</button></p>
+  </div>
+
+  <div class="applyView" data-view="applied" hidden>
+    <h2 class="track">Your application is in</h2>
+    <p>We already have one from <b data-login></b>. One per customer. Watch the stream &mdash; you might hear your answers read aloud.</p>
+    <a class="btn line" href="https://www.twitch.tv/{{ site.apply.channel }}" target="_blank" rel="noopener noreferrer">Watch on Twitch</a>
+  </div>
+
+  <div class="applyView" data-view="form" hidden>
+    <p class="applySigned">Applying as <b data-login></b> &middot; <button class="linkish" type="button" data-action="switch">not you?</button></p>
+    <form class="applyForm" novalidate>
+      {% for q in app.questions %}
+      <div class="q" data-q="{{ q.id }}">
+        <label class="qLabel" for="q_{{ q.id }}"><span class="qNum foil">{{ forloop.index }}.</span> {{ q.label }}{% unless q.required %} <span class="qOpt">optional</span>{% endunless %}</label>
+        {% if q.hint %}<p class="qHint" id="h_{{ q.id }}">{{ q.hint }}</p>{% endif %}
+        {% if q.type == 'long' %}
+        <textarea id="q_{{ q.id }}" name="{{ q.id }}" rows="5" maxlength="{{ q.max }}"{% if q.required %} required{% endif %}{% if q.hint %} aria-describedby="h_{{ q.id }}"{% endif %}></textarea>
+        <div class="qCount"><span data-count="{{ q.id }}">0</span> / {{ q.max }}</div>
+        {% elsif q.type == 'choice' %}
+        <div class="qChoices" role="radiogroup" aria-labelledby="q_{{ q.id }}">
+          {% for o in q.options %}<label class="qChoice"><input type="radio" name="{{ q.id }}" value="{{ o }}"{% if q.required %} required{% endif %}{% if forloop.first %} id="q_{{ q.id }}"{% endif %}/><span>{{ o }}</span></label>{% endfor %}
+        </div>
+        {% else %}
+        <input id="q_{{ q.id }}" name="{{ q.id }}" type="text" maxlength="{{ q.max }}" autocomplete="off"{% if q.required %} required{% endif %}{% if q.hint %} aria-describedby="h_{{ q.id }}"{% endif %}/>
+        {% endif %}
+        <p class="qErr" hidden></p>
+      </div>
+      {% endfor %}
+      <div class="q" data-q="adult">
+        <label class="qCheck"><input type="checkbox" name="adult" required/><span>{{ app.adult_label }}</span></label>
+        <p class="qErr" hidden></p>
+      </div>
+      <p class="applyFlash" data-flash hidden></p>
+      <button class="btn gold" type="submit">Submit application</button>
+      <p class="applyFine">We keep your Twitch name, sub tier and answers &mdash; never your login. Applications are deleted when this closes.</p>
+    </form>
+  </div>
+
+  <div class="applyView" data-view="done" hidden>
+    <h2 class="track">Application received</h2>
+    <p class="applyDone">Thank you, <b data-login></b>. Your application has been filed under &ldquo;promising&rdquo;. Nikki may review it live on stream, so maybe don&rsquo;t tell your mum.</p>
+    <a class="btn gold" href="https://www.twitch.tv/{{ site.apply.channel }}" target="_blank" rel="noopener noreferrer">Watch on Twitch</a>
+  </div>
+
+  <div class="applyView" data-view="error" hidden>
+    <h2 class="track">Something went sideways</h2>
+    <p data-errmsg>We couldn&rsquo;t reach the application desk. Give it a minute and try again.</p>
+    <button class="btn line" type="button" data-action="recheck">Try again</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  var CFG = {
+    clientId: {{ site.apply.twitch_client_id | jsonify }},
+    endpoint: {{ site.apply.endpoint | jsonify }},
+    status: {{ site.apply.status | default: 'open' | jsonify }}, // preview · open · closed
+    scope: 'user:read:subscriptions'
+  };
+  var TOKEN_KEY = 'okraApplyToken', STATE_KEY = 'okraApplyState', LOGIN_KEY = 'okraApplyLogin', PREVIEW_KEY = 'okraApplyPreview';
+  var PREVIEW = false;
+  var root = document.querySelector('.apply');
+  var form = root.querySelector('.applyForm');
+
+  function store(fn) { try { return fn(window.sessionStorage); } catch (_) { return null; } }
+  function getToken() { return store(function (s) { return s.getItem(TOKEN_KEY); }); }
+  function forget() { store(function (s) { s.removeItem(TOKEN_KEY); s.removeItem(LOGIN_KEY); }); }
+
+  function show(view, login) {
+    root.querySelectorAll('.applyView').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== view; });
+    if (login) root.querySelectorAll('[data-login]').forEach(function (b) { b.textContent = login; });
+  }
+  function flash(view, msg) {
+    var el = root.querySelector('[data-view="' + view + '"] [data-flash]');
+    if (!el) return;
+    el.textContent = msg || ''; el.hidden = !msg;
+  }
+
+  function redirectUri() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+
+  function login(forceVerify) {
+    var a = new Uint8Array(16); crypto.getRandomValues(a);
+    var state = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    store(function (s) { s.setItem(STATE_KEY, state); });
+    var q = 'response_type=token&client_id=' + encodeURIComponent(CFG.clientId) +
+            '&redirect_uri=' + encodeURIComponent(redirectUri()) +
+            '&scope=' + encodeURIComponent(CFG.scope) + '&state=' + state +
+            (forceVerify ? '&force_verify=true' : '');
+    location.assign('https://id.twitch.tv/oauth2/authorize?' + q);
+  }
+
+  // Twitch sends the token back in the URL fragment. Take it, check the state
+  // we sent, and scrub it from the address bar and history straight away.
+  function takeRedirect() {
+    var hash = new URLSearchParams(location.hash.slice(1));
+    var query = new URLSearchParams(location.search);
+    var expected = store(function (s) { var v = s.getItem(STATE_KEY); s.removeItem(STATE_KEY); return v; });
+    var got = hash.get('access_token') ? hash.get('state') : query.get('state');
+    if (!hash.get('access_token') && !query.get('error')) return null;
+    history.replaceState(null, '', location.pathname);
+    if (!expected || got !== expected) return 'That login link was stale. Please log in again.';
+    if (query.get('error')) return query.get('error') === 'access_denied' ? 'No worries — you can log in whenever you’re ready.' : 'Twitch didn’t complete the login. Please try again.';
+    store(function (s) { s.setItem(TOKEN_KEY, hash.get('access_token')); });
+    return null;
+  }
+
+  function call(body) {
+    body.token = getToken();
+    return fetch(CFG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // a "simple" request: no CORS preflight
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); });
+  }
+
+  function expired(msg) { forget(); show('locked'); flash('locked', msg || 'Your Twitch login expired. Please log in again.'); }
+  function failed(msg) { if (msg) root.querySelector('[data-errmsg]').textContent = msg; show('error'); }
+
+  function check() {
+    if (!getToken()) { show('locked'); return; }
+    show('checking');
+    call({ action: 'status' }).then(function (r) {
+      if (!r.ok) return r.error === 'login_expired' ? expired() : failed();
+      store(function (s) { s.setItem(LOGIN_KEY, r.login); });
+      if (r.applied) return show('applied', r.login);
+      if (!r.open && !PREVIEW) return show('ended');
+      show(r.subscribed ? 'form' : 'nosub', r.login);
+    }).catch(function () { failed(); });
+  }
+
+  // ---- the form ----
+  function fieldError(id, msg) {
+    var q = form.querySelector('[data-q="' + id + '"]');
+    if (!q) return;
+    var e = q.querySelector('.qErr');
+    e.textContent = msg || ''; e.hidden = !msg;
+    q.classList.toggle('bad', !!msg);
+  }
+  function answers() {
+    var out = {};
+    {% for q in app.questions %}{% if q.type == 'choice' %}
+    var c_{{ forloop.index }} = form.querySelector('input[name="{{ q.id }}"]:checked'); out[{{ q.id | jsonify }}] = c_{{ forloop.index }} ? c_{{ forloop.index }}.value : '';{% else %}
+    out[{{ q.id | jsonify }}] = form.elements[{{ q.id | jsonify }}].value.trim();{% endif %}{% endfor %}
+    return out;
+  }
+  function validate(a) {
+    var first = null;
+    {% for q in app.questions %}{% if q.required %}
+    if (!a[{{ q.id | jsonify }}]) { fieldError({{ q.id | jsonify }}, 'This one’s required.'); first = first || {{ q.id | jsonify }}; } else fieldError({{ q.id | jsonify }}, '');{% endif %}{% endfor %}
+    if (!form.elements.adult.checked) { fieldError('adult', 'Please confirm to apply.'); first = first || 'adult'; } else fieldError('adult', '');
+    return first;
+  }
+  form.querySelectorAll('[data-count]').forEach(function (c) {
+    var ta = form.elements[c.getAttribute('data-count')];
+    ta.addEventListener('input', function () { c.textContent = ta.value.length; });
+  });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (PREVIEW) return; // preview never sends anything
+    var a = answers();
+    var bad = validate(a);
+    if (bad) { var el = form.querySelector('[data-q="' + bad + '"] input, [data-q="' + bad + '"] textarea'); if (el) el.focus(); return; }
+    var btn = form.querySelector('[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Submitting…'; flash('form', '');
+    call({ action: 'apply', adult: true, answers: a }).then(function (r) {
+      var login = store(function (s) { return s.getItem(LOGIN_KEY); });
+      if (r.ok) { show('done', r.login); return; }
+      if (r.error === 'already_applied') return show('applied', login);
+      if (r.error === 'not_subscribed') return show('nosub', login);
+      if (r.error === 'login_expired') return expired();
+      if (r.error === 'closed') return show('ended');
+      if (r.error === 'invalid_answers') { fieldError(r.field, 'Please check this answer.'); flash('form', 'One of your answers needs another look.'); return; }
+      flash('form', 'We couldn’t file that. Please try again in a minute.');
+    }).catch(function () {
+      flash('form', 'We couldn’t reach the application desk. Your answers are still here — try again.');
+    }).then(function () { btn.disabled = false; btn.textContent = 'Submit application'; });
+  });
+
+  root.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-action]');
+    if (!b) return;
+    var act = b.getAttribute('data-action');
+    if (act === 'login') login(false);
+    else if (act === 'switch') { forget(); login(true); }
+    else if (act === 'recheck') check();
+    else if (act === 'skip' && PREVIEW) show('form', store(function (s) { return s.getItem(LOGIN_KEY); }));
+  });
+
+  // Local previews only: ?demo=<view> shows a view without Twitch or the backend.
+  var demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('demo');
+  if (demo) { show(demo, 'okra_enjoyer'); return; }
+
+  // ?preview, before launch: the real Twitch login and sub check, so a reviewer
+  // sees the gate applicants hit, with submitting disabled. Remembered for the
+  // tab because Twitch's return address can't carry ?preview. Harmless if
+  // found: the script refuses submissions while APPLICATIONS_OPEN is false.
+  if (CFG.status !== 'open') {
+    var asked = new URLSearchParams(location.search).has('preview');
+    if (asked) store(function (s) { s.setItem(PREVIEW_KEY, '1'); });
+    PREVIEW = asked || store(function (s) { return s.getItem(PREVIEW_KEY); }) === '1';
+  }
+  if (PREVIEW) {
+    root.querySelector('[data-preview]').hidden = false;
+    root.querySelector('[data-preview-skip]').hidden = false;
+    var sb = form.querySelector('[type="submit"]');
+    sb.disabled = true; sb.textContent = 'Submissions open soon'; sb.classList.add('isPreview');
+    if (!CFG.clientId || !CFG.endpoint) { root.querySelector('.applySigned').hidden = true; show('form'); return; }
+  } else {
+    if (CFG.status === 'closed') { show('ended'); return; }
+    if (CFG.status !== 'open' || !CFG.clientId || !CFG.endpoint) { show('closed'); return; }
+  }
+  var msg = takeRedirect();
+  if (msg) { forget(); show('locked'); flash('locked', msg); return; }
+  check();
+})();
+</script>
